@@ -15,7 +15,15 @@ Três skills de [Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/
 
 ## Instalação
 
-**No Claude (app ou claude.ai):** compacte a pasta da skill (ex.: `designer/`) em um `.zip` com o `SKILL.md` no topo e envie em *Configurações > Capacidades > Skills*.
+**No Claude (app ou claude.ai):** baixe o pacote pronto da pasta [`dist/`](dist/) e envie em *Configurações > Capacidades > Skills*.
+
+| Pacote | Download |
+|---|---|
+| designer | [`designer.skill`](https://github.com/alaaancosta-png/skills-criativas/raw/main/dist/designer.skill) |
+| redator | [`redator.skill`](https://github.com/alaaancosta-png/skills-criativas/raw/main/dist/redator.skill) |
+| gerador | [`gerador.skill`](https://github.com/alaaancosta-png/skills-criativas/raw/main/dist/gerador.skill) |
+
+O `.skill` é um `.zip` com a pasta da skill dentro; se o seu app pedir `.zip`, basta renomear a extensão.
 
 **No Claude Code:** copie a pasta para `~/.claude/skills/` (uso pessoal) ou `.claude/skills/` dentro do projeto.
 
