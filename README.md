@@ -10,6 +10,8 @@ Três skills de [Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/
 | **redator** | Copy publicitária na voz da marca atendida: anúncios, headlines, legendas, e-mail marketing, landing pages, roteiros curtos, CTAs e manifestos, com variantes de ângulos persuasivos distintos e revisão que tira a "cara de IA" do texto. | [`redator.skill`](https://github.com/alaaancosta-png/skills-criativas/raw/main/redator.skill) |
 | **gerador** | Geração de imagem, vídeo, música, narração e áudio com as IAs do Google (Flow, Flow Music, Gemini, NotebookLM, Vids, AI Studio), e escuta/análise de áudio pelo Gemini. | [`gerador.skill`](https://github.com/alaaancosta-png/skills-criativas/raw/main/gerador.skill) |
 
+**Guia rápido em PDF** (uma página por skill: o que faz, como pedir, como funciona e o que você recebe): [`guia-das-skills.pdf`](guia-das-skills.pdf)
+
 Os arquivos-fonte de cada skill ficam em [`skills/`](skills/).
 
 ## Como as três se conectam
