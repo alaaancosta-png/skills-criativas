@@ -1,6 +1,6 @@
 ---
 name: "designer"
-description: "Cria peças visuais calibradas por canal, público, marca e objetivo (posts, stories, banners, carrosséis, thumbnails, apresentações .pptx, impressos, guias em PDF, ícones e vetores, motion e edição de vídeo) com direções distintas e racional, e cria ou evolui identidades de marca (plataforma, naming, logo, sistema visual, rebranding), do zero ou do que já estiver definido. Editáveis e arquivo para gráfica só no fim, a pedido. Use sempre que o usuário pedir arte, peça, criativo, banner, story, post, apresentação, deck, slides, PowerPoint, impresso, arquivo para gráfica, guia, manual, ícone, vetor, SVG, motion, animação, vídeo, corte, legenda ou adaptação de formato, inclusive quando só colar um briefing e pedir \"faz uma arte pra isso\", e quando pedir marca, logo, identidade visual, branding, naming, rebranding ou proposta de marca. Use também para desdobrar peças, criticar uma peça pronta, criar o design system de uma marca ou registrar uma regra nele (\"atualiza no DS\")."
+description: "Cria peças visuais por canal, público, marca e objetivo (posts, stories, banners, carrosséis, apresentações .pptx, impressos, guias em PDF, ícones e vetores, telas de site e app, motion e edição de vídeo) com direções distintas e racional, e cria ou evolui identidades de marca (plataforma, naming, logo, sistema visual, rebranding), do zero ou do que já estiver definido. Editáveis só a pedido. Use sempre que o usuário pedir arte, peça, criativo, banner, story, post, apresentação, deck, slides, PowerPoint, impresso, arquivo para gráfica, guia, manual, ícone, vetor, SVG, site, landing page, tela de app, UI, motion, animação, vídeo, corte, legenda ou adaptação de formato, inclusive quando só colar um briefing e pedir \"faz uma arte pra isso\", e quando pedir marca, logo, identidade visual, branding, naming ou rebranding. Use também para desdobrar peças, criticar uma peça ou interface pronta, criar o design system de uma marca ou registrar uma regra nele (\"atualiza no DS\")."
 ---
 
 # Designer: peças visuais, impressos, apresentações e motion
@@ -21,6 +21,7 @@ Irmã da skill **redator**: o designer cuida do visual e delega o texto a ela.
 | Documentação, guia, manual, e-book | **HTML paginado** (CSS `@page`) | PDF com links e marcadores | Etapa 6 |
 | Motion (animação do zero) | Roteiro → telas em **HTML** → **HyperFrames** + skill **video-making** | roteiro → storyboard PDF → `.mp4` | `references/motion-3-etapas.md` + `references/referencias-video.md` |
 | Edição de vídeo do usuário | **Whisper + EDL + FFmpeg** (escuta do Gemini, tracking e ducking quando precisar) | `.mp4` | `references/edicao-e-audio.md` |
+| UI: site, landing page, telas de app, protótipo navegável | **HTML/CSS responsivo, mobile-first**, com os tokens; conferido em 8 tamanhos de tela com `ui_check.py` | telas no canvas Design (celular + desktop) → página publicada, código limpo ou handoff, conforme o destino | `references/ui.md` |
 | Vetor (ícone, conjunto de ícones, logo, grafismo, padrão, ilustração vetorial) | **SVG escrito à mão** + `vetor.py` (checar, limpar, contornar, unir, cor, exportar, folha); ilustração complexa pelo **/gerador**; desenho do usuário vetorizado pelo **Adobe** | SVG limpo + PNG/PDF (+ `.ico`, folha de ícones) | `references/vetores.md` |
 | **Identidade de marca** (proposta de marca, logo, naming, rebranding) | Fluxo próprio por portões: inventário → plataforma e voz (**redator**) → nome → repertório e territórios → logo em **SVG à mão** → sistema (ícones, fotografia, ilustração) e prompts-base (**/gerador**) → aplicações e mockups → deck pela skill **pptx** | pranchetas por portão → deck `.pptx` → pacote do logo + ícones + brand book PDF + design system | `references/identidade-de-marca.md` + `scripts/teste_logo.py` + `scripts/vetor.py` |
 | **Editável / arquivo para gráfica** (só a pedido, no fim) | PSD, `.af`, `.ai`/`.vectorcraft`, IDML, PDF/X, `.jsx`, XML do Premiere | em `editáveis/` | `references/exportacao-editavel.md` |
@@ -52,6 +53,7 @@ Leia o pedido inicial e **pergunte só o que não foi respondido**. Use a ferram
 - **Apresentação** → contexto (projetada em sala, enviada por e-mail para leitura, apresentada em call), duração/número de slides, se precisa de notas do apresentador, se existe template corporativo `.potx`. Ver `references/apresentacoes.md`.
 - **Documentação/guia** → público e uso (consulta rápida, leitura linear, impressão), número aproximado de páginas, conteúdo já escrito ou não, se é digital (PDF navegável) ou para imprimir.
 - **Vídeo/motion** → ver Etapa 1b.
+- **UI (site, landing, app)** → plataforma, tipo, dispositivos do público, tarefa principal, sistema base, destino da entrega e alvo de acessibilidade. Ver `references/ui.md`, seção 1, e siga o processo de lá (seção 8), que ajusta as Etapas 3 a 6 para interface.
 
 **Rodada 2 — marca:**
 - Antes de perguntar, **liste os Design Systems existentes** (Artifact, `list` com type "Design System"). Se houver um da marca, ofereça reutilizar e pule o resto desta rodada.
@@ -221,8 +223,8 @@ Se o pedido for uma peça só e rápida, entregue uma direção, com o diagnóst
 
 ### Insumos → busca aberta, espaço reservado e prompts
 **Leia `references/insumos.md` antes de montar qualquer peça que dependa de foto, take, ilustração, ícone, animação, música ou efeito sonoro.** Resumo:
-- **Ordem:** material da marca → banco aberto com licença comercial (buscado a cada projeto, filtrado pelo guia de marca, licença conferida e registrada) → desenho vetorial próprio → espaço reservado, preenchido na etapa de geração (/gerador) ou com material do usuário.
-- **Você busca:** ícones, Lottie, efeitos sonoros, texturas, fontes; **sugere** música (candidatas + prompt), e a escolha é do usuário.
+- **Ordem:** material da marca → banco aberto com licença comercial (primeiro o catálogo de pontos de partida, `references/catalogo-de-assets.md`; se nada servir, busca aberta; sempre filtrado pelo guia de marca, com a licença reconferida e registrada) → desenho vetorial próprio → espaço reservado, preenchido na etapa de geração (/gerador) ou com material do usuário.
+- **Você busca:** ícones, Lottie, efeitos sonoros, texturas, fontes, componentes de interface; **sugere** música (candidatas + prompt), e a escolha é do usuário.
 - **Prompts sempre a partir da direção de geração** (`geracao.md` do DS ou seção 5d das instruções): blocos fixos colados iguais, só a parte variável muda.
 - **IA (imagens, ilustrações, takes, trilha, narração):** só pelo /gerador, na etapa de geração (abaixo). **O usuário providencia:** fotos reais (Pexels) e material próprio; voz gravada, se ele preferir à narração gerada.
 - **Imagem gerada pode vir sem fundo, em camadas ou em vetor** (Nano Banana 3). Pense nisso já nas direções: título atrás do sujeito, produto que vaza do card, parallax no motion com camadas, ilustração em SVG recolorida pelos tokens. Como pedir e os limites: `references/insumos.md`, seção 2c.
@@ -367,6 +369,7 @@ Quem fez a peça já sabe o que ela quer dizer e lê a intenção, não o que es
 | Telas do motion | estratégia + acabamento |
 | Vídeo do motion | só acabamento |
 | Identidade de marca: territórios, logo, sistema + aplicações | estratégia + acabamento, com os critérios de identidade (`references/identidade-de-marca.md`, seção 14); no portão do logo, o dossiê inclui a folha do `teste_logo.py`; no do sistema, a folha de ícones e as imagens âncora |
+| UI: 3 direções (sistemas de interface) e desdobramento das telas | estratégia + acabamento, com os critérios de UI (`references/ui.md`, seção 8); o dossiê inclui a folha e o relatório do `ui_check.py` |
 | Conjunto de ícones ou ilustrações vetoriais (fora da identidade) | só acabamento, com a folha do `vetor.py folha` e o relatório do `vetor.py checar` no dossiê |
 | Ajustes pedidos pelo usuário; versão final (o usuário já aprovou) | nenhum (script + leitura visual do autor, Etapa 6b) |
 
@@ -608,6 +611,8 @@ Entregue um **prompt de passagem** pronto para colar, num bloco de código:
 - Motion: HyperFrames (npx hyperframes init / render) + skill video-making; ler AGENTS.md do projeto antes de compor; qualidade delivery, sem simplificar a composição
 - Vídeo e áudio: scripts da skill designer (narracao.py, transcrever.py, edl.py, reenquadrar.py, mixar.py, autoconferencia.py) + FFmpeg; ler references/edicao-e-audio.md. Dependências: "C:\Users\<usuario>\anaconda3\python.exe" -m pip install faster-whisper opencv-python rapidocr-onnxruntime numpy
 - Identidade de marca (se for o caso): references/identidade-de-marca.md; portão em que o projeto está; itens travados do inventário; voz aprovada pelo redator (copiada sem resumir); prompts-base e imagens âncora aprovados; teste_logo.py em toda versão de logo (folha + relatório sem alerta aberto)
+- UI (site, landing, app): references/ui.md; ui_check.py em toda versão (0 falhas; avisos corrigidos ou data-intencional); CTA principal marcado com data-cta="primario"
+- Assets de terceiros: começar por references/catalogo-de-assets.md; licença reconferida a cada uso
 - Vetores: references/vetores.md; vetor.py (checar, limpar, contornar, unir, cor, exportar, folha) em todo SVG antes de mostrar. Dependências: "C:\Users\<usuario>\anaconda3\python.exe" -m pip install fonttools uharfbuzz skia-pathops scour pillow playwright
 - Insumos: insumos/insumos.json + INSUMOS.md (scripts/insumos.py); espaços reservados INS-xx; toda geração com IA pela skill /gerador (só ferramentas do Google), em lotes nos pontos fixos do fluxo (SKILL.md, "Geração de insumos"), no modo que o usuário escolheu ([gerador com aprovação / só prompts / piloto com teto N]), sempre perguntando antes; Pexels o usuário coleta com as buscas da lista; bancos abertos com licença registrada em LICENCAS.md; ler references/insumos.md
 - Narração: blocos de narração (um por cena) gerados no Gemini TTS pelo /gerador e entregues separados em narracao/ (01_..., 02_...); montar com narracao.py antes do mapa de animação
@@ -643,6 +648,8 @@ Copie para o prompt as decisões e textos exatos desta conversa. Não resuma a c
 - **Pedido vago ("faz uma arte pra minha empresa")** → pergunte peça/canal e objetivo, e só isso.
 - **"Faz um logo pra mim" sem mais nada** → não desenhe de cara. Abra o inventário do fluxo de identidade (o que já existe) e o ritmo (completo ou expresso). Logo sem nome, público e concorrentes vira escolha de gosto.
 - **Marca com quase tudo pronto** (nome, posicionamento, paleta) e só falta o logo → itens travados entram como dado; rode a imersão curta e vá direto aos territórios ou ao logo, conforme a matriz de entrada.
+- **Crítica de site ou app pronto** (link, prints ou HTML) → com HTML ou link acessível, rode `ui_check.py` e leia as capturas; com prints, avalie pelos critérios de `references/ui.md`. Diagnóstico primeiro (o que trava a tarefa principal), refação só depois.
+- **"Faz um site/app" sem tarefa principal definida** → pergunte o que a pessoa precisa conseguir fazer nele. Interface sem tarefa vira vitrine.
 - **Pedido de ícone ou de conjunto de ícones** → pergunte onde vão viver (app, site, sinalização, impresso) e se existe estilo de marca; siga `references/vetores.md` (grade, keylines, estilo único) e confira com `vetor.py checar --tipo icone --grade 24` e `vetor.py folha` antes de mostrar.
 - **Desenho em papel, foto ou logo antigo em PNG para virar vetor** → vetorização do Adobe, `vetor.py limpar` e `checar`; logo vetorizado é base para redesenho à mão, não entrega (`references/vetores.md`, seção 6).
 - **Usuário quer uma peça só, rápido** → uma direção, diagnóstico em uma linha, sem desdobramento.

@@ -126,12 +126,12 @@ Logo deformado pela IA nunca vai para o usuário. Na revisão, esse defeito é B
 
 ## 3. Busca em bancos abertos
 
-### Processo (a cada insumo, sem lista pronta)
+### Processo (a cada insumo)
 1. **Traduza a marca em critérios** antes de buscar:
    - ícone: estilo (linear, preenchido, duotone), espessura do traço, cantos, grid;
    - ilustração: flat, textura, traço, paleta;
    - som: seco ou com reverb, sintético ou orgânico, intensidade.
-2. **Busque os bancos atuais** daquele tipo com uso comercial (WebSearch: tipo + estilo + "free commercial use" / "CC0" / "open source license"). Prefira o repositório ou site oficial do autor a agregadores.
+2. **Comece pelo catálogo** (`catalogo-de-assets.md`): ícones, fontes, sons, Lottie, texturas, ilustrações, fotos e componentes de interface, com a licença esperada de cada fonte. Se nada servir à marca, **busque os bancos atuais** daquele tipo com uso comercial (WebSearch: tipo + estilo + "free commercial use" / "CC0" / "open source license"). Prefira o repositório ou site oficial do autor a agregadores. Fonte nova, boa e estável vira sugestão de inclusão no catálogo, na próxima atualização da skill.
 3. **Abra a página de licença** (WebFetch) e confirme, para aquele item:
    - uso comercial;
    - modificação (recolorir, cortar, editar);
