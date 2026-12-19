@@ -38,4 +38,4 @@ cp -r skills-criativas/skills/* ~/.claude/skills/
 
 ## Licença
 
-[MIT](LICENSE) © 2026 Alan Lima da Costa
+[MIT](LICENSE) © 2026 Alan Costa
