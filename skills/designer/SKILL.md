@@ -19,7 +19,7 @@ Irmã da skill **redator**: o designer cuida do visual e delega o texto a ela.
 | Estático digital (post, story, banner, thumbnail, carrossel) | **HTML** no canvas Design (`render_html.py`) | PNG/JPG (+ PDF) | Etapa 6 |
 | Material impresso | **HTML** com sangria na prancheta | PNG + PDF de prova | Etapa 6 + `references/impressos.md` |
 | Documentação, guia, manual, e-book | **HTML paginado** (CSS `@page`) | PDF com links e marcadores | Etapa 6 |
-| Motion (animação do zero) | Roteiro → telas em **HTML** → **HyperFrames** + skill **video-making** | roteiro → storyboard PDF → `.mp4` | `references/motion-3-etapas.md` + `references/referencias-video.md` |
+| Motion (animação do zero) | Roteiro → telas em **HTML** → **HyperFrames** + skill **video-making** | roteiro → storyboard PDF → `.mp4` | `references/motion-3-etapas.md` + `references/movimento.md` + `references/referencias-video.md` |
 | Edição de vídeo do usuário | **Whisper + EDL + FFmpeg** (escuta do Gemini, tracking e ducking quando precisar) | `.mp4` | `references/edicao-e-audio.md` |
 | UI: site, landing page, telas de app, protótipo navegável | **HTML/CSS responsivo, mobile-first**, com os tokens; conferido em 8 tamanhos de tela com `ui_check.py` | telas no canvas Design (celular + desktop) → página publicada, código limpo ou handoff, conforme o destino | `references/ui.md` |
 | Vetor (ícone, conjunto de ícones, logo, grafismo, padrão, ilustração vetorial) | **SVG escrito à mão** + `vetor.py` (checar, limpar, contornar, unir, cor, exportar, folha); ilustração complexa pelo **/gerador**; desenho do usuário vetorizado pelo **Adobe** | SVG limpo + PNG/PDF (+ `.ico`, folha de ícones) | `references/vetores.md` |
@@ -272,10 +272,12 @@ Eu não escuto áudio, e o Whisper só diz quais palavras foram faladas e quando
 
 ### Motion → 3 etapas com aprovação: roteiro → telas estáticas (HTML) → vídeo
 **Leia `references/motion-3-etapas.md` antes de começar qualquer motion.** Cada etapa só começa com a anterior aprovada:
-1. **Roteiro**: tabela por cena com tempo, modo do texto na tela (transcrição ou resumo), texto exato na tela, visual, som e função, mais as 3 direções como conceito.
+1. **Roteiro**: tabela por cena com tempo, modo do texto na tela (transcrição ou resumo), texto exato na tela, visual, som e função, mais as 3 direções como conceito e o **tom de movimento** da marca (sóbria, equilibrada ou expressiva).
    **1b. Áudio e imagens** (primeiro lote do /gerador): blocos de narração (um por cena) gerados no Gemini TTS e montados com `scripts/narracao.py`, cuja linha do tempo real por palavra substitui os tempos estimados; trilha com a duração que a narração definir; imagens das telas na direção escolhida. Com a trilha escolhida, peça a escuta com o mapa de marcos e confira os tempos antes de levá-los ao mapa de animação.
-2. **Telas estáticas em HTML** (canvas Design no chat): uma prancheta por tela-chave, elementos com `id` pelo nome do que anima, e o **mapa de animação** (o que anima, como, quando — ancorado na palavra da narração, quando houver —, quanto tempo, easing e transição), entregue como storyboard em PDF para o usuário avaliar e sugerir mudanças.
+2. **Telas estáticas em HTML** (canvas Design no chat): uma prancheta por tela-chave, elementos com `id` pelo nome do que anima, e o **mapa de animação** (o que anima, como, quando — ancorado na palavra da narração, quando houver —, quanto tempo, easing, transição e intenção), entregue como storyboard em PDF para o usuário avaliar e sugerir mudanças.
 3. **Vídeo**: animação fiel às telas e ao mapa aprovados, com espaço reservado no lugar dos takes; com o rascunho aprovado, o lote de takes e animações geradas vai ao /gerador; então render final, áudio final com `scripts/mixar.py` (ducking + loudness), **autoconferência** (`scripts/autoconferencia.py`) e o **revisor de acabamento** (Etapa 6c) antes de entregar. As telas da etapa 2 passam pelos dois revisores (estratégia e acabamento).
+
+**Técnicas de movimento** (esticar, motion blur, inércia, atraso de camadas, tremor...): proponha por conta própria no mapa, mas só as que passam no filtro de `references/movimento.md`: a marca permite, a cena tem intenção, não há outro efeito competindo e o texto segue legível. Falhou em um, fica o movimento base (deslocamento, fade, easing), que é um resultado normal. No máximo uma técnica por cena, no menor nível que resolve.
 
 Não pule etapa por conta própria, mesmo em pedido curto. Só pule se o usuário pedir explicitamente; nesse caso, diga o risco em uma linha.
 
@@ -412,7 +414,7 @@ for k in range(0, len(arqs), a.por_folha):
 print(f"{len(arqs)} peças em {len(list(P.glob('mosaico_*.png')))} mosaico(s)")
 ```
 - Vídeo: folha de contato e relatório da autoconferência, um frame do meio de cada cena (tempos do roteiro), o `.srt` e a coluna "Na tela" do roteiro aprovado.
-- `briefing.md`: pedido original do usuário, palavra por palavra; o diagnóstico (canal, público, objetivo, especificação); o texto aprovado; e quais `INS-xx` são espaços reservados esperados.
+- `briefing.md`: pedido original do usuário, palavra por palavra; o diagnóstico (canal, público, objetivo, especificação e, em motion, o tom de movimento); o texto aprovado; e quais `INS-xx` são espaços reservados esperados.
 - Marca: guia anexado ou páginas e `tokens.json` do design system.
 - `racional.md`: o racional de cada direção como será mostrado ao usuário (só para o revisor de estratégia, que o lê depois das peças).
 - Relatório do `revisao_design.py` (só para o revisor de acabamento, para não repetir o que já foi medido).
@@ -463,7 +465,7 @@ E6. Direções (só no portão direções): descreva o conceito de cada uma em u
 E7. Genérico: trocando o logo, a peça serviria para qualquer concorrente? GRAVE quando o objetivo é reconhecimento ou consideração; MODERADO nos demais.
 E8. Desdobramento e kit: cada formato foi recomposto (não esticado nem cortado) e mantém a mesma mensagem e hierarquia. Falha = GRAVE.
 E9. Apresentação e documento: um recado por slide ou página, título que afirma, sequência lógica, nada de slide-documento. Falha em slide central = GRAVE.
-E10. Telas de motion: cada tela se entende no tempo de tela previsto; a ordem leva do gancho ao CTA; no mapa de animação, entra primeiro o que importa mais. Falha = GRAVE. Com locução, número ou dado na tela que não é o assunto da fala = GRAVE.
+E10. Telas de motion: cada tela se entende no tempo de tela previsto; a ordem leva do gancho ao CTA; no mapa de animação, entra primeiro o que importa mais. Falha = GRAVE. Com locução, número ou dado na tela que não é o assunto da fala = GRAVE. Técnica de movimento acima do tom da marca declarado no briefing, sem intenção escrita, somada a outro efeito forte na mesma cena, ou aplicada a texto em leitura, logo ou rosto = GRAVE. Usar só o movimento base não é defeito.
 E11. Racional (por último): afirmação do racional que a peça não cumpre ("CTA dominante" quando não é) = GRAVE.
 
 # Frente ACABAMENTO
@@ -548,6 +550,7 @@ Depois da versão aprovada, se o usuário pedir o editável ou o arquivo para gr
 Peça/canal: [x] | Mídia: [estático/impresso/apresentação/documento/motion/vídeo] | Público: [x] | Objetivo: [x] | Marca: [Design System X / guia anexado / definida no formulário]
 Produção: [pptx / HTML / HyperFrames / FFmpeg] | Especificação: [dimensão, sangria, fps, duração]
 Referência: [o que foi extraído das referências, ou "nenhuma"]
+Movimento (só motion): [tom sóbrio / equilibrado / expressivo, de onde veio, e o que ele libera]
 Suposições: [o que foi inferido sem dado, ou "nenhuma"]
 Revisão de design: [0 falhas; avisos resolvidos; decisões intencionais, se houver] · Revisores: [aprovado / aprovado após correções / correções pendentes / não se aplica neste portão]
 
@@ -608,7 +611,7 @@ Entregue um **prompt de passagem** pronto para colar, num bloco de código:
 ## Stack
 - Estáticos, impressos, documentos e telas de motion: HTML + render_html.py; editáveis e arquivo para gráfica só a pedido (references/exportacao-editavel.md)
 - Apresentações: skill pptx
-- Motion: HyperFrames (npx hyperframes init / render) + skill video-making; ler AGENTS.md do projeto antes de compor; qualidade delivery, sem simplificar a composição
+- Motion: HyperFrames (npx hyperframes init / render) + skill video-making; ler AGENTS.md do projeto antes de compor; qualidade delivery, sem simplificar a composição; técnicas de movimento só pelo filtro de references/movimento.md (tom de movimento da marca: [ ])
 - Vídeo e áudio: scripts da skill designer (narracao.py, transcrever.py, edl.py, reenquadrar.py, mixar.py, autoconferencia.py) + FFmpeg; ler references/edicao-e-audio.md. Dependências: "C:\Users\<usuario>\anaconda3\python.exe" -m pip install faster-whisper opencv-python rapidocr-onnxruntime numpy
 - Identidade de marca (se for o caso): references/identidade-de-marca.md; portão em que o projeto está; itens travados do inventário; voz aprovada pelo redator (copiada sem resumir); prompts-base e imagens âncora aprovados; teste_logo.py em toda versão de logo (folha + relatório sem alerta aberto)
 - UI (site, landing, app): references/ui.md; ui_check.py em toda versão (0 falhas; avisos corrigidos ou data-intencional); CTA principal marcado com data-cta="primario"

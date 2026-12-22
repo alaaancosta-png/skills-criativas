@@ -27,7 +27,7 @@ ffmpeg -i ref.mp4 -vf "select='gt(scene,0.3)',showinfo" -f null - 2>&1 | grep -o
 ffmpeg -i ref.mp4 -vf "fps=0.5,scale=360:-1" ref_%02d.png
 ```
 
-Registre a análise no diagnóstico em uma linha: ritmo, easing percebido, paleta, tipo de transição, densidade de texto.
+Registre a análise no diagnóstico em uma linha: ritmo, easing percebido, paleta, tipo de transição, densidade de texto e técnicas de movimento reconhecidas (nomes e níveis de `movimento.md`). Referência com técnica acima do tom da marca não libera a técnica: aponte o conflito e pergunte.
 
 ## Estilos nomeados (oferecer 3 a 4 conforme o objetivo)
 
@@ -46,4 +46,4 @@ Registre a análise no diagnóstico em uma linha: ritmo, easing percebido, palet
 | **Talking head + legenda dinâmica** | Conteúdo de criador, educação, Reels | Depende do vídeo do usuário |
 | **Match cut / whip transitions** | Moda, lifestyle, ritmo alto | Exige material planejado para casar |
 
-Para cada estilo escolhido, defina antes de animar: fps (30 ou 60), curva de easing dominante, duração média por cena, tratamento de texto (entrada, permanência, saída) e se há motion blur.
+Para cada estilo escolhido, defina antes de animar: fps (30 ou 60), curva de easing dominante, duração média por cena, tratamento de texto (entrada, permanência, saída) e o tom de movimento da marca, que define quais técnicas expressivas podem entrar (`movimento.md`). O estilo não libera técnica sozinho: tipografia cinética em marca sóbria continua no movimento base ou sutil.

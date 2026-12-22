@@ -28,7 +28,7 @@ Produza com a skill **redator** para o texto na tela e a locução, passando o b
 | 1 | 0:00 → 0:02 | 2,0 s | transcrição | "Seu dinheiro some?" | Headline sobre fundo da marca | — | Gancho |
 | 2 | ... | | | | | | Desenvolvimento / Prova / CTA |
 
-Acima da tabela, em 3 linhas: duração total, proporção e fps, tocar com ou sem som.
+Acima da tabela, em 4 linhas: duração total, proporção e fps, tocar com ou sem som, e o **tom de movimento** da marca com a fonte (`movimento.md`, seção 1). Ex.: `Movimento: tom sóbrio (seção de motion do DS) · frequentes até sutil, pontuais fora`.
 
 **Regras do roteiro:**
 - Gancho até 2 s, CTA nos últimos segundos e tela final com a marca.
@@ -105,14 +105,17 @@ Regra prática: 1 a 2 telas por cena. Texto, layout, grafismos e tokens da marca
 ### Mapa de animação (obrigatório junto com as telas)
 Para cada tela, uma tabela. Este é o documento que o usuário avalia:
 
-| # | Elemento (camada) | Entra / sai / transforma | Como (movimento) | Início → fim | Duração | Easing | Observação |
-|---|---|---|---|---|---|---|---|
-| 1 | c01-fundo | já em tela | leve zoom in 100 → 104% | 0:00 → 0:02 | 2,0 s | linear | respiração |
-| 2 | c01-headline | entra | sobe 40 px + fade, palavra por palavra | 0:00,2 → 0:00,8 | 0,6 s | ease-out (cubic) | stagger 80 ms |
+| # | Elemento (camada) | Entra / sai / transforma | Como (movimento) | Início → fim | Duração | Easing | Intenção / técnica | Observação |
+|---|---|---|---|---|---|---|---|---|
+| 1 | c01-fundo | já em tela | leve zoom in 100 → 104% | 0:00 → 0:02 | 2,0 s | linear | base | respiração |
+| 2 | c01-headline | entra | sobe 40 px + fade, palavra por palavra | 0:00,2 → 0:00,8 | 0,6 s | ease-out (cubic) | base | stagger 80 ms |
+| 3 | c01-cartao | entra | vem da direita 600 px, passa 12 px do ponto e volta | 0:00,8 → 0:01,3 | 0,5 s | mola | peso: inércia sutil, 2% | só porque a marca permite |
 
 Feche cada cena com a **transição para a próxima** (corte seco, match cut no elemento X, wipe, morph...) e com o **som** (beat, whoosh, trilha), se houver.
 
 **Com narração, ancore o tempo na palavra**: "headline entra em *dinheiro* (0,26 s)", tirado de `narracao_timeline.md`. Assim o movimento continua sincronizado mesmo se uma frase for regravada (basta reler a linha do tempo).
+
+**Técnicas expressivas passam pelo filtro de `movimento.md`** (leia antes de fechar o mapa): marca, intenção, carga da cena e legibilidade, nessa ordem. Percorra cena a cena e proponha a técnica quando ela passar; quando não passar, escreva `base` e siga. No máximo uma por cena. É aqui que se decide: na etapa 3 nada novo entra. Feche o mapa com a linha `Técnicas: ... Descartadas: ... (motivo)`.
 
 Vocabulário: diga o movimento em termos concretos (px, %, graus, ms), nunca "entra de forma dinâmica". O usuário precisa conseguir discordar de um número.
 
@@ -136,7 +139,7 @@ Antes do storyboard, rode a **revisão de design** nas telas (`revisao_design.py
 - **Takes e animações geradas: lote no /gerador depois do rascunho aprovado.** O render de aprovação sai com espaço reservado no lugar dos takes (autoconferência com `--versao-de-revisao`). Aprovado o rascunho, a montagem fixa a duração e o enquadramento de cada take, e o lote vai ao /gerador com esses números (duração + folga, proporção, o que entra e sai do quadro). Na volta, `insumos.py status --aplicar` e render de entrega, que não pode ter espaço reservado.
 - **Siga o mapa de animação à risca.** O que não estiver no mapa não entra (sem "melhorias" improvisadas). Se algo do mapa não funcionar em movimento, pare e proponha a mudança antes de renderizar.
 - Fluxo técnico, qualidade e render: seção "Motion → HyperFrames" do SKILL.md (draft durante ajustes, delivery na aprovada, sem simplificar a composição por hardware).
-- **Checagem de fidelidade antes de entregar:** extraia o frame do momento de repouso de cada cena e compare lado a lado com a tela aprovada. Posição, cor, texto e escala precisam bater; diferenças viram ajuste antes da entrega.
+- **Checagem de fidelidade antes de entregar:** extraia o frame do momento de repouso de cada cena e compare lado a lado com a tela aprovada. Posição, cor, texto e escala precisam bater; diferenças viram ajuste antes da entrega. Com técnica expressiva, confira também o frame do pico do efeito (borda cortada, cor alterada, texto coberto).
 - **Áudio final** com `scripts/mixar.py`: narração + trilha com ducking, loudness no alvo do canal, junto do vídeo. A legenda vem do `narracao.srt` (texto do roteiro, tempo real).
 - **Autoconferência obrigatória** (`scripts/autoconferencia.py`) antes de entregar, com `--textos` tirado da coluna "Na tela" do roteiro, `--srt`, `--voz narracao.wav` e a área segura do canal. Falhas são corrigidas antes da entrega; o resultado vai numa linha junto com o vídeo.
 - Alterações no vídeo → `V2` do vídeo. Se a alteração for de layout ou texto, ela volta para as telas (atualize o HTML das telas e depois o vídeo), para as telas continuarem sendo a fonte da verdade.

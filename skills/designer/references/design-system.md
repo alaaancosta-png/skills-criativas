@@ -25,7 +25,7 @@ Depois das rodadas de marca (Etapa 2) e dos insumos de identidade, **antes da pr
    - Com pouco material, faça o sistema pequeno que o tipo descreve e diga o que ficou suposto.
    - Inclua o que esta skill coleta e o tipo comporta:
      - a seção **"Onde buscar o que não está aqui"** no `README.md` (seção 1b);
-     - seções `.md` de fotografia e ilustração, iconografia, layout, motion, voz e proibições;
+     - seções `.md` de fotografia e ilustração, iconografia, layout, motion (com o tom de movimento e as técnicas liberadas e proibidas, `movimento.md`), voz e proibições;
      - grupo de assets `Referencias` com as referências visuais aprovadas;
      - estilo de insumos (critérios para ícones e sons);
      - **`geracao.md` — direção de geração**: blocos fixos de prompt e configurações para imagem, vídeo, música, efeitos e voz, no modelo de `direcao-de-geracao.md`. O que ainda não foi decidido fica `a definir na primeira geração aprovada`.

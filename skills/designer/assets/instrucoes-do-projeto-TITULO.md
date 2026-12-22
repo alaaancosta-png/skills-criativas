@@ -100,6 +100,7 @@
 | Campo | Valor |
 |---|---|
 | Versão | V1a |
+| Motion: tom de movimento | [sóbria / equilibrada / expressiva] — fonte: [DS / guia / suposição]; exceções: [ ] |
 | Motion: etapa atual | [roteiro / telas / vídeo] — aprovados: roteiro_V?, telas_V?, vídeo V? |
 | Arquivo de trabalho | `{TITULO}_{peca}_V1a.html` |
 | Última modificação registrada | [data e hora do arquivo] |
